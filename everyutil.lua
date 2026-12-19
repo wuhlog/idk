@@ -12,9 +12,16 @@ local toimport = {
   'Event'
 }
 
-local result = {}
-for _, name in ipairs(toimport) do
-  result[name] = import(name)
+local function loadAll()
+  local result = {}
+  for _, name in ipairs(toimport) do
+    result[name] = import(name)
+  end
+  
+  return result
 end
 
-return result
+return function(toload)
+  if not toload then return loadAll() end
+  return import(toload)
+end
